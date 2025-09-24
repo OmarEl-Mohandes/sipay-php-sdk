@@ -39,6 +39,90 @@ $sipay = new Sipay($sipayOptions);
 ## Examples
 Included in the project are a number of examples that cover almost all use-cases. Refer to the `samples` folder for more info.
 
+### Payment Links
+
+Payment links provide a simple way to accept payments without building a full checkout flow. You can create payment links with various parameters and retrieve their details later.
+
+#### Creating a Payment Link
+
+```php
+// Create a payment link with minimal parameters
+$paymentLink = $sipay->paymentLinkResource()->create([
+    'amount' => 1000, // Amount in kuruş (cents)
+    'currency' => 'TRY',
+    'description' => 'Order #12345 - T-Shirt',
+    'customer' => [
+        'name' => 'John',
+        'surname' => 'Doe'
+    ]
+]);
+
+echo "Payment URL: " . $paymentLink->getLink();
+echo "Order ID: " . $paymentLink->getOrderId();
+```
+
+#### Creating a Payment Link with Advanced Parameters
+
+```php
+$paymentLink = $sipay->paymentLinkResource()->create([
+    'amount' => 5000,
+    'currency' => 'TRY',
+    'description' => 'Premium Package Purchase',
+    'installments' => 3, // Allow up to 3 installments
+    'invoice_id' => 'INV-2024-001', // Optional: specify invoice ID
+    'customer' => [
+        'name' => 'Jane',
+        'surname' => 'Smith'
+    ],
+    'redirect_urls' => [
+        'return_url' => 'https://yoursite.com/payment/success',
+        'cancel_url' => 'https://yoursite.com/payment/cancel'
+    ],
+    'billing' => [
+        'address1' => '123 Main Street',
+        'city' => 'Istanbul',
+        'postcode' => '34000',
+        'country' => 'TURKEY',
+        'email' => 'jane@example.com',
+        'phone' => '905551234567'
+    ],
+    'items' => [
+        [
+            'name' => 'Premium Package',
+            'price' => 4000,
+            'quantity' => 1,
+            'description' => '1 year premium subscription'
+        ],
+        [
+            'name' => 'Setup Fee',
+            'price' => 1000,
+            'quantity' => 1,
+            'description' => 'One-time setup fee'
+        ]
+    ],
+    'metadata' => [
+        'order_type' => 0,
+        'transaction_type' => 1,
+        'discount' => 500,
+        'coupon' => 'SAVE10'
+    ]
+]);
+
+echo "Payment URL: " . $paymentLink->getLink();
+```
+
+#### Retrieving Payment Link Details
+
+```php
+// Retrieve payment link details by link ID
+$linkId = 'your-payment-link-id';
+$paymentLink = $sipay->paymentLinkResource()->get($linkId);
+
+echo "Link Status: " . $paymentLink->getSuccessMessage();
+echo "Payment URL: " . $paymentLink->getLink();
+echo "Order ID: " . $paymentLink->getOrderId();
+```
+
 
 ## Testing
 
