@@ -17,6 +17,8 @@ use Sipay\Resources\PaymentLink;
 use Sipay\Resources\SavedCardPayment;
 use Sipay\Resources\SecurePayment;
 use Sipay\Resources\Token;
+use Sipay\Resources\Transaction;
+use Sipay\Resources\TransactionList;
 use Sipay\Resources\TransactionRefund;
 use Sipay\Resources\TransactionStatus;
 
@@ -131,5 +133,15 @@ class Sipay
     public function transactionStatusResource(): TransactionStatus
     {
         return new TransactionStatus($this->options);
+    }
+
+    public function transactionListResource(): TransactionList
+    {
+        return new TransactionList($this->options);
+    }
+
+    public function transactionResource(): Transaction
+    {
+        return new Transaction($this->options);
     }
 }
