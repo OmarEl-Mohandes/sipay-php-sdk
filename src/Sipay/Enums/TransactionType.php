@@ -8,4 +8,6 @@ final class TransactionType
 {
     public const AUTH = 'Auth'; // // işlem tutarı anında karttan düşülür,
     public const PRE_AUTHORIZATION = 'PreAuth'; // işlem tutarı daha sonra karttan düşülecektir.
+    public const PAYMENT = 'payment';
+    public const REFUND = 'refund';
 }
